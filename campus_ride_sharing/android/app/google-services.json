@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "100747992764",
+    "project_id": "campus-ride-sharing-4e845",
+    "storage_bucket": "campus-ride-sharing-4e845.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:100747992764:android:77f6984302394db14dfab9",
+        "android_client_info": {
+          "package_name": "com.example.campus_ride_sharing"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNJpK6ygRhSbXBCtpHnmTrY0a3jfkz4mk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

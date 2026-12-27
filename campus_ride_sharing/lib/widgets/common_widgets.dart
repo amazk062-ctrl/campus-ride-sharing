@@ -4,12 +4,16 @@ import '../routes/app_routes.dart';
 import '../services/ride_service.dart';
 import '../theme/app_theme.dart';
 
-// Shows a small message at the bottom of the screen.
+// ================= MESSAGE =================
+
 void showMessage(BuildContext context, String text) {
-  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(text)),
+  );
 }
 
-// Simple validators used by the forms. They return null when the value is OK.
+// ================= VALIDATORS =================
+
 String? validateRequired(String? value) {
   if (value == null || value.trim().isEmpty) {
     return 'This field is required';
@@ -41,14 +45,18 @@ String? validateNumber(String? value) {
   if (value == null || value.trim().isEmpty) {
     return 'This field is required';
   }
+
   final number = int.tryParse(value.trim());
+
   if (number == null || number <= 0) {
     return 'Enter a number greater than 0';
   }
+
   return null;
 }
 
-// A text field with a label and a little space below it.
+// ================= TEXT FIELD =================
+
 class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
@@ -85,13 +93,17 @@ class AppTextField extends StatelessWidget {
         readOnly: readOnly,
         onTap: onTap,
         onChanged: onChanged,
-        decoration: InputDecoration(labelText: label, hintText: hint),
+        decoration: InputDecoration(
+          labelText: label,
+          hintText: hint,
+        ),
       ),
     );
   }
 }
 
-// A dropdown with a label and a little space below it.
+// ================= DROPDOWN =================
+
 class AppDropdown extends StatelessWidget {
   const AppDropdown({
     super.key,
@@ -111,11 +123,16 @@ class AppDropdown extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: DropdownButtonFormField<String>(
-        value: value,
+        initialValue: value,
         decoration: InputDecoration(labelText: label),
         validator: (v) => v == null ? 'Please select' : null,
         items: items
-            .map((item) => DropdownMenuItem(value: item, child: Text(item)))
+            .map(
+              (item) => DropdownMenuItem(
+                value: item,
+                child: Text(item),
+              ),
+            )
             .toList(),
         onChanged: onChanged,
       ),
@@ -123,37 +140,215 @@ class AppDropdown extends StatelessWidget {
   }
 }
 
-// A white card showing one ride. "extra" can hold a status or buttons.
+// ================= RIDE CARD =================
+
 class RideCard extends StatelessWidget {
-  const RideCard({super.key, required this.ride, this.onTap, this.extra});
+  const RideCard({
+    super.key,
+    required this.ride,
+    this.onTap,
+    this.extra,
+  });
 
   final Ride ride;
   final VoidCallback? onTap;
   final Widget? extra;
+
+  static const Color navy = Color(0xFF172B4D);
+  static const Color blue = Color(0xFF356AE6);
 
   @override
   Widget build(BuildContext context) {
     return Card(
       color: Colors.white,
       surfaceTintColor: Colors.transparent,
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 8),
+      elevation: 2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(12),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                '${ride.pickup} → ${ride.destination}',
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              // Route heading
+              const Row(
+                children: [
+                  Icon(
+                    Icons.route,
+                    color: blue,
+                    size: 20,
+                  ),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'RIDE ROUTE',
+                      style: TextStyle(
+                        color: Colors.grey,
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 0.6,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 8),
-              Text('Driver: ${ride.driverName}'),
-              Text('${ride.date} at ${ride.time}'),
-              Text('Seats: ${ride.seats}   |   PKR ${ride.contribution} per seat'),
+              const SizedBox(height: 10),
+
+              // Pickup and destination
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.circle,
+                        color: Colors.green,
+                        size: 12,
+                      ),
+                      Container(
+                        height: 23,
+                        width: 2,
+                        color: Colors.grey.shade300,
+                      ),
+                      const Icon(
+                        Icons.location_on,
+                        color: Colors.red,
+                        size: 17,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'PICKUP',
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: Colors.grey,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          ride.pickup,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: navy,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 7),
+                        const Text(
+                          'DESTINATION',
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: Colors.grey,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          ride.destination,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: navy,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 10),
+              const Divider(height: 1),
+              const SizedBox(height: 10),
+
+              // Date and time
+              Row(
+                children: [
+                  Expanded(
+                    child: _info(
+                      Icons.calendar_month,
+                      'Date',
+                      ride.date,
+                    ),
+                  ),
+                  Expanded(
+                    child: _info(
+                      Icons.access_time,
+                      'Time',
+                      ride.time,
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 10),
+
+              // Seats and contribution
+              Row(
+                children: [
+                  Expanded(
+                    child: _info(
+                      Icons.event_seat,
+                      'Available Seats',
+                      ride.seats.toString(),
+                    ),
+                  ),
+                  Expanded(
+                    child: _info(
+                      Icons.payments_outlined,
+                      'Contribution',
+                      'PKR ${ride.contribution}',
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 10),
+
+              // Driver name
+              Row(
+                children: [
+                  const Icon(
+                    Icons.person_outline,
+                    color: blue,
+                    size: 19,
+                  ),
+                  const SizedBox(width: 7),
+                  Expanded(
+                    child: Text(
+                      ride.driverName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: navy,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
               if (extra != null) ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 extra!,
               ],
             ],
@@ -162,9 +357,54 @@ class RideCard extends StatelessWidget {
       ),
     );
   }
+
+  // ================= RIDE INFO =================
+
+  Widget _info(IconData icon, String title, String value) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(
+          icon,
+          color: blue,
+          size: 18,
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.grey,
+                  fontSize: 10,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                value,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: navy,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }
 
-// Text for a status like Pending / Accepted / Rejected.
+// ================= STATUS TEXT =================
+
 class StatusText extends StatelessWidget {
   const StatusText(this.status, {super.key});
 
@@ -173,16 +413,27 @@ class StatusText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Color color = AppColors.grey;
-    if (status == 'Accepted') color = AppColors.green;
-    if (status == 'Rejected') color = AppColors.red;
+
+    if (status == 'Accepted') {
+      color = AppColors.green;
+    }
+
+    if (status == 'Rejected') {
+      color = AppColors.red;
+    }
+
     return Text(
       'Status: $status',
-      style: TextStyle(fontWeight: FontWeight.bold, color: color),
+      style: TextStyle(
+        fontWeight: FontWeight.bold,
+        color: color,
+      ),
     );
   }
 }
 
-// A short message shown when a list is empty.
+// ================= EMPTY MESSAGE =================
+
 class EmptyMessage extends StatelessWidget {
   const EmptyMessage(this.text, {super.key});
 
@@ -193,16 +444,25 @@ class EmptyMessage extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(32),
       child: Center(
-        child: Text(text, textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.grey)),
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: AppColors.grey,
+          ),
+        ),
       ),
     );
   }
 }
 
-// Bottom navigation: Home, Search, My Rides, Profile.
+// ================= BOTTOM NAVIGATION =================
+
 class AppBottomNav extends StatelessWidget {
-  const AppBottomNav({super.key, required this.currentIndex});
+  const AppBottomNav({
+    super.key,
+    required this.currentIndex,
+  });
 
   final int currentIndex;
 
@@ -223,13 +483,30 @@ class AppBottomNav extends StatelessWidget {
       unselectedItemColor: AppColors.grey,
       onTap: (index) {
         if (index == currentIndex) return;
-        Navigator.pushNamedAndRemoveUntil(context, _routes[index], (route) => false);
+
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          _routes[index],
+          (route) => false,
+        );
       },
       items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-        BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
-        BottomNavigationBarItem(icon: Icon(Icons.directions_car), label: 'My Rides'),
-        BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.home),
+          label: 'Home',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.search),
+          label: 'Search',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.directions_car),
+          label: 'My Rides',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.person),
+          label: 'Profile',
+        ),
       ],
     );
   }
