@@ -107,45 +107,54 @@ rides: Stores ride details, driver information, available seats, and contributio
 
 bookings: Stores passenger booking requests and their statuses.
 
-**Project Structure**
-campus_ride_sharing/
-│
-├── lib/
-│   ├── main.dart
-│   ├── firebase_options.dart
-│   │
-│   ├── routes/
-│   │   └── app_routes.dart
-│   │
-│   ├── screens/
-│   │   ├── splash_screen.dart
-│   │   ├── login_screen.dart
-│   │   ├── register_screen.dart
-│   │   ├── home_screen.dart
-│   │   ├── offer_ride_screen.dart
-│   │   ├── search_rides_screen.dart
-│   │   ├── ride_details_screen.dart
-│   │   ├── booking_requests_screen.dart
-│   │   ├── my_rides_screen.dart
-│   │   └── profile_screen.dart
-│   │
-│   ├── services/
-│   │   ├── auth_service.dart
-│   │   ├── firestore_service.dart
-│   │   └── ride_service.dart
-│   │
-│   ├── theme/
-│   │   └── app_theme.dart
-│   │
-│   └── widgets/
-│       └── common_widgets.dart
-│
-├── android/
-├── assets/
-├── test/
-├── pubspec.yaml
-└── README.md
+## Project Structure
 
+```text
+campus-ride-sharing/
+│
+└── campus_ride_sharing/
+    │
+    ├── android/
+    │
+    ├── assets/
+    │
+    ├── lib/
+    │   │
+    │   ├── firebase_options.dart
+    │   ├── main.dart
+    │   │
+    │   ├── routes/
+    │   │   └── app_routes.dart
+    │   │
+    │   ├── screens/
+    │   │   ├── booking_requests_screen.dart
+    │   │   ├── home_screen.dart
+    │   │   ├── login_screen.dart
+    │   │   ├── my_rides_screen.dart
+    │   │   ├── offer_ride_screen.dart
+    │   │   ├── profile_screen.dart
+    │   │   ├── register_screen.dart
+    │   │   ├── ride_details_screen.dart
+    │   │   ├── search_rides_screen.dart
+    │   │   └── splash_screen.dart
+    │   │
+    │   ├── services/
+    │   │   ├── auth_service.dart
+    │   │   ├── firestore_service.dart
+    │   │   └── ride_service.dart
+    │   │
+    │   ├── theme/
+    │   │   └── app_theme.dart
+    │   │
+    │   └── widgets/
+    │       └── common_widgets.dart
+    │
+    ├── test/
+    │
+    ├── pubspec.yaml
+    ├── pubspec.lock
+    └── README.md
+```
 **Installation and Setup**
 
 Prerequisites
